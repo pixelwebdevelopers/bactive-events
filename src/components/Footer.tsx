@@ -137,6 +137,7 @@ export function Footer() {
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 uppercase tracking-[0.14em]">
           <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
+          <p>Developed by MHAA Solutions.</p>
           <p>M-39 · Musaffah · Abu Dhabi · UAE</p>
         </div>
       </div>
