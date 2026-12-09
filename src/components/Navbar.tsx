@@ -16,15 +16,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -45,11 +37,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/15 ${
-          scrolled || mobileOpen
-            ? "bg-[#09090B]/95 backdrop-blur-md"
-            : "bg-[#09090B]"
-        }`}
+        className="fixed top-0 inset-x-0 z-50 bg-[#09090B] border-b border-white/15"
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-6">
           <Link

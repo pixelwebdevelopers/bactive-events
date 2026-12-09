@@ -66,22 +66,11 @@ export function HeroSlideshow() {
         <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={currentSlide.id}
-            initial={{
-              clipPath: "inset(0 0 0 100%)",
-              scale: 1.06,
-            }}
-            animate={{
-              clipPath: "inset(0 0 0 0%)",
-              scale: 1.0,
-            }}
-            exit={{
-              clipPath: "inset(0 100% 0 0)",
-            }}
-            transition={{
-              clipPath: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
-              scale: { duration: 5.5, ease: "easeOut" },
-            }}
-            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.75, ease: "easeInOut" }}
+            className="absolute inset-0 will-change-[opacity]"
           >
             <picture className="block w-full h-full">
               <source media="(max-width: 767px)" srcSet={currentSlide.mobileSrc} />

@@ -14,6 +14,7 @@ import {
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { HomeServicesShowcase } from "@/components/HomeServicesShowcase";
 import { CrewConfigurator } from "@/components/CrewConfigurator";
+import { HomeBookingForm } from "@/components/HomeBookingForm";
 import {
   MaskTextReveal,
   CurtainImageReveal,
@@ -222,41 +223,54 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 7. LEADERSHIP STATEMENT (OBSIDIAN BAND)                      */}
+      {/* 7. LEADERSHIP STATEMENT (OBSIDIAN BAND, IMAGE ON LEFT)       */}
       {/* ============================================================ */}
       <section className="bg-[#09090B] text-white py-24 lg:py-32 border-b border-white/15">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-8">
+            <CurtainImageReveal className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/15 bg-zinc-900">
+                <img
+                  src="/images/muhammad-saeed.webp"
+                  alt="Muhammad Saeed, Managing Director of B Active Event Management"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </CurtainImageReveal>
+
+            <div className="lg:col-span-7 space-y-8">
               <MaskTextReveal>
-                <blockquote className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.04] tracking-[-0.015em] text-white">
+                <blockquote className="text-lg sm:text-xl lg:text-2xl font-normal leading-relaxed text-zinc-200">
                   &ldquo;{COMPANY.leadershipQuote}&rdquo;
                 </blockquote>
               </MaskTextReveal>
-            </div>
-            <div className="lg:col-span-4 lg:border-l lg:border-white/15 lg:pl-10 space-y-4">
-              <p className="font-display text-3xl font-bold uppercase text-white">
-                {COMPANY.md.name}
-              </p>
-              <p className="text-xs uppercase tracking-[0.16em] text-zinc-400">
-                {COMPANY.md.role}
-              </p>
-              <p className="text-sm text-zinc-300 leading-relaxed">
-                {COMPANY.md.bio}
-              </p>
-              <div className="pt-2 flex flex-col gap-1.5 text-sm">
-                <a
-                  href={`tel:${COMPANY.md.phone}`}
-                  className="text-white hover:underline underline-offset-4 tabular-nums"
-                >
-                  {COMPANY.md.phoneDisplay}
-                </a>
-                <a
-                  href={`mailto:${COMPANY.md.email}`}
-                  className="text-zinc-300 hover:text-white underline underline-offset-4"
-                >
-                  {COMPANY.md.email}
-                </a>
+
+              <div className="pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                <div>
+                  <p className="font-display text-3xl font-bold uppercase text-white">
+                    {COMPANY.md.name}
+                  </p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-zinc-400 mt-1">
+                    {COMPANY.md.role}
+                  </p>
+                  <div className="pt-3 flex flex-col gap-1.5 text-sm">
+                    <a
+                      href={`tel:${COMPANY.md.phone}`}
+                      className="text-white hover:underline underline-offset-4 tabular-nums"
+                    >
+                      {COMPANY.md.phoneDisplay}
+                    </a>
+                    <a
+                      href={`mailto:${COMPANY.md.email}`}
+                      className="text-zinc-300 hover:text-white underline underline-offset-4"
+                    >
+                      {COMPANY.md.email}
+                    </a>
+                  </div>
+                </div>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  {COMPANY.md.bio}
+                </p>
               </div>
             </div>
           </div>
@@ -264,9 +278,14 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 8. OPERATIONAL FAQS (PURE WHITE BAND)                        */}
+      {/* 8. HOME BOOKING & INQUIRY FORM (PURE WHITE BAND)             */}
       {/* ============================================================ */}
-      <section className="bg-white text-[#09090B] py-24 lg:py-28">
+      <HomeBookingForm />
+
+      {/* ============================================================ */}
+      {/* 9. OPERATIONAL FAQS (OBSIDIAN BAND)                          */}
+      {/* ============================================================ */}
+      <section className="bg-[#09090B] text-white py-24 lg:py-28">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <MaskTextReveal>
@@ -274,12 +293,12 @@ export default function HomePage() {
                 Operational Questions
               </h2>
             </MaskTextReveal>
-            <p className="mt-4 text-sm text-[#52525B] leading-relaxed">
+            <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
               Direct answers on crew deployment, UAE coverage, and booking lead times.
             </p>
           </div>
 
-          <div className="lg:col-span-8 divide-y divide-[#09090B]/15 border-t border-b border-[#09090B]/15">
+          <div className="lg:col-span-8 divide-y divide-white/15 border-t border-b border-white/15">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -290,10 +309,10 @@ export default function HomePage() {
                     className="w-full flex items-center justify-between gap-6 text-left group"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#09090B]">
+                    <span className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
                       {faq.question}
                     </span>
-                    <span className="w-9 h-9 border border-[#09090B]/25 flex items-center justify-center shrink-0 group-hover:bg-[#09090B] group-hover:text-white transition-colors">
+                    <span className="w-9 h-9 border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-[#09090B] transition-colors">
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={{ duration: 0.25 }}
@@ -312,7 +331,7 @@ export default function HomePage() {
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="mt-4 text-sm sm:text-base text-[#52525B] leading-relaxed max-w-2xl">
+                        <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
                           {faq.answer}
                         </p>
                       </motion.div>

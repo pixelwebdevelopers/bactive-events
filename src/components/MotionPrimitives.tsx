@@ -15,13 +15,13 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Razor-thin 2px scroll progress hairline pinned to the top of the viewport.
+ * Lightweight 2px scroll progress hairline (pure GPU scaleX, no blend modes).
  */
 export function ScrollProgressRail() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 240,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -29,13 +29,13 @@ export function ScrollProgressRail() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-white z-[60] pointer-events-none mix-blend-difference"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-white z-[60] pointer-events-none"
     />
   );
 }
 
 /**
- * Editorial masked line-rise reveal for display headings.
+ * Fast, GPU-composited editorial reveal for display headings (no clip-path repaints).
  */
 export function MaskTextReveal({
   children,
@@ -48,51 +48,12 @@ export function MaskTextReveal({
 }) {
   return (
     <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
-      className={`overflow-hidden ${className}`}
-    >
-      <motion.div
-        variants={{
-          hidden: { y: 32, opacity: 0 },
-          visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-              duration: 0.7,
-              delay,
-              ease: [0.16, 1, 0.3, 1],
-            },
-          },
-        }}
-      >
-        {children}
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/**
- * Architectural curtain-wipe reveal for photography plates.
- */
-export function CurtainImageReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ clipPath: "inset(8% 0% 0% 0%)", opacity: 0.5 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.75,
-        delay,
+        duration: 0.4,
+        delay: Math.min(delay, 0.12),
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
@@ -103,12 +64,26 @@ export function CurtainImageReveal({
 }
 
 /**
- * Subtle spring-physics magnetic wrapper for primary CTAs on desktop pointers.
+ * Zero-jank container for photography plates (renders immediately without scroll-triggered clipPath repaints).
+ */
+export function CurtainImageReveal({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return <div className={className}>{children}</div>;
+}
+
+/**
+ * Subtle spring-physics magnetic wrapper for primary CTAs.
  */
 export function MagneticWrap({
   children,
   className = "",
-  strength = 0.22,
+  strength = 0.18,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -117,8 +92,8 @@ export function MagneticWrap({
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 20 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20 });
+  const springX = useSpring(x, { stiffness: 300, damping: 24 });
+  const springY = useSpring(y, { stiffness: 300, damping: 24 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -156,7 +131,7 @@ export function AnimatedNumber({ value }: { value: number }) {
 
   useEffect(() => {
     const controls = animate(prevRef.current, value, {
-      duration: 0.45,
+      duration: 0.3,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => setDisplay(Math.round(latest)),
     });

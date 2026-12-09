@@ -92,10 +92,10 @@ export function HomeServicesShowcase() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.image}
-                    initial={{ clipPath: "inset(0 0 0 100%)", scale: 1.04 }}
-                    animate={{ clipPath: "inset(0 0 0 0%)", scale: 1 }}
-                    exit={{ clipPath: "inset(0 100% 0 0)" }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
                     className="absolute inset-0"
                   >
                     <img

@@ -120,8 +120,8 @@ export const SERVICES: ServiceItem[] = [
       "Rapid departure staging at event close",
     ],
     roles: ["VIP Valet Drivers", "Curbside Captains", "Key & Bay Controllers"],
-    image: "/images/events/IMG_8261.JPG.webp",
-    alt: "B Active team coordinating arrival operations at a major evening venue",
+    image: "/images/events/94A84D99-C1C0-4619-87DF-A98971816EDB.JPG.webp",
+    alt: "B Active VIP valet specialist managing luxury arrival operations",
   },
   {
     id: "party-planning",

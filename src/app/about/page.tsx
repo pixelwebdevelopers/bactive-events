@@ -108,7 +108,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-7 lg:border-l lg:border-white/15 lg:pl-12">
-            <blockquote className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[1.06] text-white">
+            <blockquote className="text-xl sm:text-2xl lg:text-[1.75rem] font-normal leading-relaxed text-zinc-200">
               &ldquo;{COMPANY.leadershipQuote}&rdquo;
             </blockquote>
           </div>
